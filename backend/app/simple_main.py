@@ -14,7 +14,7 @@ app.add_middleware(
 
 @app.get("/")
 async def root():
-    return {"message": "DataJoiner API is running"}
+    return {"message": "Mergeveil API is running"}
 
 @app.get("/health")
 async def health_check():
