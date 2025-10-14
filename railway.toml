@@ -1,0 +1,12 @@
+# Railway will automatically detect and deploy both:
+# 1. Python backend (FastAPI)
+# 2. React frontend (static build)
+
+# Railway Configuration
+[build]
+  builder = "nixpacks"
+
+[deploy]
+  startCommand = "python -m uvicorn app.working_main:app --host 0.0.0.0 --port $PORT"
+
+# Frontend build will happen automatically when Railway detects package.json

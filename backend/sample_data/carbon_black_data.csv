@@ -1,0 +1,6 @@
+ISSO_Name,System_Name,Department,Last_Scan_Date,Risk_Score
+"Smith, John",ERP-Production-001,IT Department,2024-10-01,7.5
+"Johnson, Sarah",CRM-Sales-002,Sales Department,2024-10-02,4.2
+"Williams, Michael",HR-Portal-003,Human Resources,2024-10-03,8.1
+"Brown, Jessica",Finance-System-004,Finance,2024-10-04,5.3
+"Davis, Robert",Security-Gateway-005,IT Department,2024-10-05,9.2

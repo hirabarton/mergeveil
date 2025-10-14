@@ -1,0 +1,8 @@
+version: "1"
+build:
+  - name: backend
+    buildCommand: cd backend && pip install -r requirements.txt
+    startCommand: cd backend && python -m uvicorn app.working_main:app --host 0.0.0.0 --port $PORT
+  - name: frontend  
+    buildCommand: cd frontend && npm install && npm run build
+    staticPublishPath: frontend/build
