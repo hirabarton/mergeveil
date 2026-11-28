@@ -60,7 +60,7 @@ const MergeResults = ({ files, mappingRules, results, onMergeComplete, onBack, o
 
     setDownloading(true);
     try {
-      const blob = await apiService.downloadFile(mergeResults.output_id);
+      const blob = await apiService.downloadFile(mergeResults.output_id, format);
       const filename = `merged_data_${new Date().toISOString().split('T')[0]}.${format === 'excel' ? 'xlsx' : 'csv'}`;
       saveAs(blob, filename);
       toast.success(`Downloaded ${filename}`);

@@ -1,215 +1,109 @@
-# Mergeveil 🧠
+# Mergeveil
 
-A powerful web application for merging multiple Excel files with intelligent fuzzy matching, specifically designed for ISSO (Information System Security Officer) data management and organizational chart enrichment.
+Merge messy spreadsheets into one clean dataset. Upload Excel or CSV files, map
+the columns that should line up, and let fuzzy matching handle variations like
+`Smith, John` vs `John Smith`. Then preview the result and export it.
 
-**Transform Your Data:** Mergeveil isn't just for "joining spreadsheets" — it's for turning messy, mismatched Excel data into structured, unified datasets, without writing formulas or code.
+**Live demo:** https://hirabarton.github.io/mergeveil/
 
-> **Transform Data Chaos into Clarity — Your Data, Perfectly Aligned.**
+The hosted build runs entirely in your browser — files are never uploaded to a
+server.
 
-## ✨ Core Features
+## Features
 
-- 📤 **Multiple File Upload**: Upload and process multiple Excel files (Carbon Black data, Org charts, etc.)
-- 🧠 **Smart Column Detection**: Auto-detect headers and suggest optimal column mappings
-- 🔍 **Fuzzy Matching**: Advanced fuzzy matching for ISSO names, system names, and other identifiers
-  - Handles variations like "Smith, John" vs "John Smith"
-  - Configurable similarity thresholds
-  - Multiple matching algorithms (token sort, token set, ratio)
-- ➕ **Custom Mapping Rules**: Define custom join rules with multiple match types
-- ⚡ **Intelligent Merging**: Merge results into unified datasets with enriched organizational fields
-- 📊 **Export Options**: Export merged data to Excel or CSV formats
-- 📈 **Analytics Dashboard**: Coverage statistics, match rates, and data quality metrics
+- **Excel and CSV input** — `.xlsx`, `.xls` and `.csv` files up to 50 MB each.
+- **Smart column suggestions** — looks for common ISSO, system, organization
+  and name columns and proposes mappings.
+- **Fuzzy matching** — token-sort similarity with name normalisation, so
+  reordered or `Last, First` names still line up. Exact and custom matches are
+  supported too.
+- **Configurable threshold** — loosen or tighten matching from 50% to 100%.
+- **Analytics** — match rate, per-column coverage and merged row totals.
+- **Data preview** — inspect the first rows before exporting.
+- **Export** — download the merged dataset as `.xlsx` or `.csv`.
+- **Accessible, responsive UI** — a guided three-step workflow that works on
+  phones and desktops.
 
-## 🚀 Optional Extensions
+## How it works
 
-- 💾 **Mapping Templates**: Save and reuse mapping configurations
-- 🔍 **Unmatched Records**: Highlight and manually review unmatched records
-- ⏰ **Batch Processing**: Support for scheduled merges and automation
-- 📊 **Advanced Analytics**: Detailed coverage analysis and organizational insights
+The production build uses a small in-browser engine
+(`frontend/src/services/localApi.js`) built on
+[SheetJS](https://sheetjs.com/):
 
-## 🛠 Tech Stack
+1. Each file is parsed in the browser into rows and headers.
+2. Candidate source/target values are normalised and compared with a
+   token-sort edit distance.
+3. Matched target columns are attached to the base rows, prefixed with the
+   target file's name (for example `org_chart_Organization`).
+4. Analytics and the preview are computed locally, and exports are generated
+   as blobs for download.
 
-### Backend
-- **FastAPI** - High-performance Python web framework
-- **pandas** - Data manipulation and analysis
-- **rapidfuzz** - Fast fuzzy string matching
-- **openpyxl** - Excel file processing
-- **xlsxwriter** - Enhanced Excel output formatting
+Nothing is sent over the network. The original FastAPI/pandas backend is still
+included for server-side or batch use.
 
-### Frontend
-- **React** - Modern UI framework
-- **Tailwind CSS** - Utility-first CSS framework
-- **Axios** - HTTP client for API communication
-- **React Dropzone** - File upload interface
-- **React Hot Toast** - User notifications
+## Tech stack
 
-## 🚀 Quick Start
+- **Frontend:** React 18, React Router, Tailwind CSS, SheetJS
+- **Optional backend:** FastAPI, pandas, rapidfuzz, openpyxl, xlsxwriter
 
-### Prerequisites
-- Python 3.8+ 
-- Node.js 16+
-- npm or yarn
+## Run locally
 
-### Backend Setup
+Frontend only (browser engine):
 
-1. Navigate to the backend directory:
-```bash
-cd backend
-```
-
-2. Create and activate a virtual environment:
-```bash
-python -m venv venv
-venv\Scripts\activate  # On Windows
-# source venv/bin/activate  # On macOS/Linux
-```
-
-3. Install dependencies:
-```bash
-pip install -r requirements.txt
-```
-
-4. Start the backend server:
-```bash
-python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-Or use the provided startup script:
-```bash
-start.bat  # On Windows
-```
-
-The backend API will be available at `http://localhost:8000`
-
-### Frontend Setup
-
-1. Navigate to the frontend directory:
-```bash
+```sh
 cd frontend
-```
-
-2. Install dependencies:
-```bash
 npm install
-```
-
-3. Start the development server:
-```bash
 npm start
 ```
 
-Or use the provided startup script:
-```bash
-start.bat  # On Windows
+Open <http://localhost:3000>.
+
+To use the Python backend instead, start it and point the frontend at it:
+
+```sh
+cd backend
+python -m venv venv
+venv\Scripts\activate        # Windows
+pip install -r requirements.txt
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8004 --reload
 ```
 
-The frontend will be available at `http://localhost:3000`
+Then set `REACT_APP_API_URL=http://localhost:8004` in `frontend/.env.development.local`
+and restart the frontend. With no API URL configured, the browser engine is used.
 
-## 📋 Usage Guide
+## Build
 
-### Step 1: Upload Files
-- Drag and drop or select multiple Excel files (.xlsx, .xls)
-- Supported file size: up to 50MB per file
-- View file headers and preview data
+```sh
+cd frontend
+npm run build
+```
 
-### Step 2: Configure Column Mapping
-- Define mapping rules between source and target columns
-- Choose match types:
-  - **Fuzzy Match**: Intelligent similarity matching
-  - **Exact Match**: Precise string matching
-  - **Custom Mapping**: User-defined value mappings
-- Adjust fuzzy matching threshold (50%-100%)
-- Preview column data before merging
+The static bundle is written to `frontend/build/`. It is deployed to GitHub
+Pages by `.github/workflows/pages.yml`.
 
-### Step 3: Review Results
-- View merge analytics and coverage statistics
-- Preview merged data with highlighted matches
-- Download results in Excel or CSV format
-- Analyze match quality and data completeness
+## Usage
 
-## 🔧 Configuration
+1. **Upload** — drag in two or more spreadsheets.
+2. **Map columns** — confirm or edit the auto-suggested rules, choose fuzzy or
+   exact matching, and set the threshold.
+3. **Merge** — review the analytics and preview, then download Excel or CSV.
 
-### Fuzzy Matching Settings
-- **Threshold**: Controls matching sensitivity (0.5 = loose, 1.0 = strict)
-- **Algorithms**: Multiple scoring methods for optimal matching
-- **Name Handling**: Special processing for person names in different formats
+## Project layout
 
-### Export Options
-- **Excel**: Formatted output with auto-sized columns and headers
-- **CSV**: Plain text format for maximum compatibility
-- **Templates**: Save mapping configurations for reuse
+| Path | Purpose |
+| --- | --- |
+| `frontend/` | React app and the in-browser merge engine |
+| `frontend/src/services/localApi.js` | Browser-side parsing, matching, joining and export |
+| `frontend/src/services/api.js` | Chooses the browser engine or a remote backend |
+| `backend/` | Optional FastAPI service |
+| `api/` | Minimal serverless health stub |
+| `.github/workflows/pages.yml` | Build and deploy to GitHub Pages |
 
-## 📊 API Documentation
+## Data and privacy
 
-The backend provides a REST API with the following main endpoints:
+In the hosted build, files are read with the browser's FileReader and kept in
+memory for the current tab only. They are not uploaded, stored or logged.
 
-- `POST /upload-files` - Upload multiple Excel files
-- `POST /analyze-columns` - Get column mapping suggestions
-- `POST /join-data` - Perform data merge operation
-- `GET /download/{output_id}` - Download merged results
-- `POST /save-template` - Save mapping template
-- `GET /templates` - Retrieve saved templates
+## License
 
-Full API documentation is available at `http://localhost:8000/docs` when the backend is running.
-
-## 🔍 Data Processing Pipeline
-
-1. **File Upload & Validation**: Validate Excel files and extract headers
-2. **Column Analysis**: Analyze column patterns and suggest mappings
-3. **Fuzzy Matching**: Apply intelligent string matching algorithms
-4. **Data Merging**: Join datasets based on mapping rules
-5. **Quality Analysis**: Generate match statistics and coverage metrics
-6. **Export Processing**: Format and prepare final output files
-
-## 🛡 Security & Privacy
-
-- Files are processed locally and temporarily stored
-- No permanent data retention
-- Automatic cleanup of uploaded files
-- CORS protection for API endpoints
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests if applicable
-5. Submit a pull request
-
-## 📝 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 🆘 Support
-
-For issues, feature requests, or questions:
-- Create an issue in the GitHub repository
-- Check the API documentation at `/docs`
-- Review the troubleshooting section below
-
-## 🔧 Troubleshooting
-
-### Common Issues
-
-**Backend won't start:**
-- Ensure Python 3.8+ is installed
-- Verify all dependencies are installed: `pip install -r requirements.txt`
-- Check if port 8000 is available
-
-**Frontend build errors:**
-- Ensure Node.js 16+ is installed
-- Clear npm cache: `npm cache clean --force`
-- Delete node_modules and reinstall: `rm -rf node_modules && npm install`
-
-**File upload issues:**
-- Check file format (must be .xlsx or .xls)
-- Verify file size (max 50MB)
-- Ensure backend server is running
-
-**Matching quality issues:**
-- Adjust fuzzy threshold in Column Mapping step
-- Try different match types (exact vs fuzzy)
-- Review column data for formatting inconsistencies
-
----
-
-Built with ❤️ for efficient ISSO data management and organizational enrichment.
+MIT — see [LICENSE](LICENSE).

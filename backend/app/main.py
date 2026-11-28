@@ -40,7 +40,7 @@ except ImportError as e:
         def generate_analytics(self, merged_data, dataframes):
             return {}
 
-app = FastAPI(title="DataJoiner API", version="1.0.0")
+app = FastAPI(title="Mergeveil API", version="1.0.0")
 
 # Configure CORS
 app.add_middleware(
@@ -62,7 +62,7 @@ os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 @app.get("/")
 async def root():
-    return {"message": "DataJoiner API is running"}
+    return {"message": "Mergeveil API is running"}
 
 @app.post("/upload-files")
 async def upload_files(files: List[UploadFile] = File(...)):

@@ -1,5 +1,9 @@
 # 🎉 Mergeveil - Deployment Ready!
 
+> **Archived:** this note describes an earlier Vercel deployment that is no longer
+> live. The current hosted build is the browser-only GitHub Pages app at
+> https://hirabarton.github.io/mergeveil/. See README.md for current setup.
+
 **Transform Data Chaos into Clarity** | **Your Data, Perfectly Aligned**
 
 ## ✅ Cleanup Complete

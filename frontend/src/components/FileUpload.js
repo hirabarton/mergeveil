@@ -26,7 +26,8 @@ const FileUpload = ({ onFilesUploaded }) => {
     onDrop,
     accept: {
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'],
-      'application/vnd.ms-excel': ['.xls']
+      'application/vnd.ms-excel': ['.xls'],
+      'text/csv': ['.csv']
     },
     multiple: true,
     maxSize: 50 * 1024 * 1024, // 50MB
@@ -67,9 +68,9 @@ const FileUpload = ({ onFilesUploaded }) => {
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <h2 className="text-3xl font-bold text-gray-900">Upload Excel Files</h2>
+        <h2 className="text-3xl font-bold text-gray-900">Upload Spreadsheet Files</h2>
         <p className="mt-2 text-lg text-gray-600">
-          Your Data, Perfectly Aligned — Start by uploading your Excel files.
+          Your Data, Perfectly Aligned — Start by uploading your Excel or CSV files.
         </p>
       </div>
 
@@ -93,7 +94,7 @@ const FileUpload = ({ onFilesUploaded }) => {
             or <span className="text-blue-600 font-medium">click to browse</span>
           </p>
           <p className="mt-2 text-xs text-gray-400">
-            Supports .xlsx and .xls files up to 50MB each
+            Supports .xlsx, .xls and .csv files up to 50MB each
           </p>
         </div>
       </div>

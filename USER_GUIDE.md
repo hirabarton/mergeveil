@@ -530,4 +530,4 @@ Mergeveil makes it easy to combine Excel files with intelligent matching. Start 
 
 ---
 
-*© 2025 Developed by Hira Barton - All rights reserved.*
+*© 2025 Hira Barton. MIT licensed.*

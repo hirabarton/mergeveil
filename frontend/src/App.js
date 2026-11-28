@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import Header from './components/Header';
 import FileUpload from './components/FileUpload';
@@ -114,7 +114,7 @@ function App() {
         <footer className="bg-gray-50 border-t mt-12">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div className="text-center text-sm text-gray-500">
-              © 2025 Developed by Hira Barton - All rights reserved.
+              © 2025 Hira Barton · Files are processed locally in your browser.
             </div>
           </div>
         </footer>

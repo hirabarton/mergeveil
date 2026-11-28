@@ -3,7 +3,12 @@
 
 ## 🏗️ System Architecture Overview
 
-Mergeveil uses a **unified full-stack Vercel deployment** with serverless backend functions:
+> **Current hosting:** the live demo at https://hirabarton.github.io/mergeveil/ is a
+> static React build that parses, matches and merges files entirely in the browser.
+> The Vercel/FastAPI design below describes the original full-stack deployment and
+> remains supported for server-side use; it is not what GitHub Pages serves.
+
+Mergeveil can run as a **unified full-stack Vercel deployment** with serverless backend functions:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -21,8 +26,8 @@ Mergeveil uses a **unified full-stack Vercel deployment** with serverless backen
 │   Single Origin │                  │ Function Storage │
 └─────────────────┘                  └──────────────────┘
 
-Production URL: https://mergeveil.vercel.app
-API Endpoints: https://mergeveil.vercel.app/api/*
+Production URL (browser build): https://hirabarton.github.io/mergeveil/
+API Endpoints (optional backend): set REACT_APP_API_URL to your FastAPI origin
 ```
 
 ---

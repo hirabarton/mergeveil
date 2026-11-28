@@ -8,19 +8,19 @@ import json
 import uuid
 from datetime import datetime
 
-app = FastAPI(title="DataJoiner API", version="1.0.0")
+app = FastAPI(title="Mergeveil API", version="1.0.0")
 
 # Production CORS settings
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://yourdomain.com", "https://www.yourdomain.com"],
+    allow_origins=["https://hirabarton.github.io", "http://localhost:3000"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
 # Production file storage
-UPLOAD_DIR = "/var/www/datajoiner/uploads"
+UPLOAD_DIR = "/var/www/mergeveil/uploads"
 os.makedirs(UPLOAD_DIR, exist_ok=True)
 
 # Set file permissions for web server

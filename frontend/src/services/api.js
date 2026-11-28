@@ -1,71 +1,63 @@
 import axios from 'axios';
+import localApi from './localApi';
 
-const API_BASE_URL = process.env.REACT_APP_API_URL || (
-  process.env.NODE_ENV === 'production' 
-    ? '/api'  // Same domain in production 
-    : 'http://localhost:8004'  // Local development
-);
+// By default Mergeveil runs entirely in the browser, which is what the GitHub
+// Pages build uses. Set REACT_APP_API_URL to talk to the FastAPI backend
+// instead (see backend/ for the server implementation).
+const REMOTE_URL = (process.env.REACT_APP_API_URL || '').trim();
 
-const api = axios.create({
-  baseURL: API_BASE_URL,
-  headers: {
-    'Content-Type': 'application/json',
-  },
-});
+function createRemoteService(baseURL) {
+  const client = axios.create({
+    baseURL,
+    headers: { 'Content-Type': 'application/json' },
+  });
 
-export const apiService = {
-  // Upload multiple files
-  uploadFiles: async (files) => {
-    const formData = new FormData();
-    files.forEach((file) => {
-      formData.append('files', file);
-    });
+  return {
+    uploadFiles: async (files) => {
+      const formData = new FormData();
+      files.forEach((file) => formData.append('files', file));
+      const response = await client.post('/upload-files', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      return response.data;
+    },
 
-    const response = await api.post('/upload-files', formData, {
-      headers: {
-        'Content-Type': 'multipart/form-data',
-      },
-    });
-    return response.data;
-  },
+    analyzeColumns: async (fileIds) => {
+      const response = await client.post('/analyze-columns', { file_ids: fileIds });
+      return response.data;
+    },
 
-  // Analyze columns for mapping suggestions
-  analyzeColumns: async (fileIds) => {
-    const response = await api.post('/analyze-columns', { file_ids: fileIds });
-    return response.data;
-  },
+    joinData: async (joinRequest) => {
+      const response = await client.post('/join-data', joinRequest);
+      return response.data;
+    },
 
-  // Perform data join
-  joinData: async (joinRequest) => {
-    const response = await api.post('/join-data', joinRequest);
-    return response.data;
-  },
+    downloadFile: async (outputId, format) => {
+      // The Python service returns Excel; the browser engine also honours CSV.
+      const response = await client.get(`/download/${outputId}`, {
+        params: format ? { format } : undefined,
+        responseType: 'blob',
+      });
+      return response.data;
+    },
 
-  // Download merged file
-  downloadFile: async (outputId) => {
-    const response = await api.get(`/download/${outputId}`, {
-      responseType: 'blob',
-    });
-    return response.data;
-  },
+    saveTemplate: async (template) => {
+      const response = await client.post('/save-template', template);
+      return response.data;
+    },
 
-  // Save mapping template
-  saveTemplate: async (template) => {
-    const response = await api.post('/save-template', template);
-    return response.data;
-  },
+    getTemplates: async () => {
+      const response = await client.get('/templates');
+      return response.data;
+    },
 
-  // Get saved templates
-  getTemplates: async () => {
-    const response = await api.get('/templates');
-    return response.data;
-  },
+    healthCheck: async () => {
+      const response = await client.get('/');
+      return response.data;
+    },
+  };
+}
 
-  // Health check
-  healthCheck: async () => {
-    const response = await api.get('/');
-    return response.data;
-  },
-};
+const apiService = REMOTE_URL ? createRemoteService(REMOTE_URL) : localApi;
 
 export default apiService;
